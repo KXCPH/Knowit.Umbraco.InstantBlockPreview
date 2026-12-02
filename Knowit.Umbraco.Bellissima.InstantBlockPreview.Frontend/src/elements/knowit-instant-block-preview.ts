@@ -36,7 +36,6 @@ export class InstantBlockPreview extends UmbLitElement {
   #showLoader = false;
   #htmlOutput : TemplateResult | undefined;
   #icon: string | undefined;
-  #content: any | undefined;
   #contentTypeKey: string | undefined;
   #contentCache: Map<any,any> | undefined = undefined;
   #culture: string | null | undefined;
@@ -341,7 +340,7 @@ export class InstantBlockPreview extends UmbLitElement {
     return html`
     <umb-ref-grid-block standalone href="${this.#contentEditPath!}">
       <umb-icon slot="icon" .name=${this.#icon}></umb-icon>
-      <umb-ufm-render inline .markdown=${this.#label} .value=${this.#content}></umb-ufm-render>
+      <umb-ufm-render slot="name" inline .markdown=${this.#label} .value=${this.#currentContent}></umb-ufm-render>
       ${this.#showLoader ? this.#loader : ''}
 		</umb-ref-grid-block>`
   }

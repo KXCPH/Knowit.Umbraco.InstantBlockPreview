@@ -1,17 +1,17 @@
-import { html as N, styleMap as z, unsafeHTML as V, css as se, customElement as ae } from "@umbraco-cms/backoffice/external/lit";
-import { UMB_PROPERTY_CONTEXT as ie } from "@umbraco-cms/backoffice/property";
-import { UMB_DOCUMENT_WORKSPACE_CONTEXT as oe } from "@umbraco-cms/backoffice/document";
-import { debounce as ne } from "@umbraco-cms/backoffice/utils";
-import { O as o } from "./index-CMrSMknS.js";
+import { html as N, styleMap as J, unsafeHTML as z, css as re, customElement as se } from "@umbraco-cms/backoffice/external/lit";
+import { UMB_PROPERTY_CONTEXT as ae } from "@umbraco-cms/backoffice/property";
+import { UMB_DOCUMENT_WORKSPACE_CONTEXT as ie } from "@umbraco-cms/backoffice/document";
+import { debounce as oe } from "@umbraco-cms/backoffice/utils";
+import { O as o } from "./index-CWIcdC11.js";
 import "@umbraco-cms/backoffice/ufm";
-import { UMB_BLOCK_MANAGER_CONTEXT as ce, UMB_BLOCK_ENTRY_CONTEXT as de } from "@umbraco-cms/backoffice/block";
-import { UmbLitElement as ue } from "@umbraco-cms/backoffice/lit-element";
-class X extends Error {
+import { UMB_BLOCK_MANAGER_CONTEXT as ne, UMB_BLOCK_ENTRY_CONTEXT as ce } from "@umbraco-cms/backoffice/block";
+import { UmbLitElement as de } from "@umbraco-cms/backoffice/lit-element";
+class V extends Error {
   constructor(e, t, a) {
     super(a), this.name = "ApiError", this.url = t.url, this.status = t.status, this.statusText = t.statusText, this.body = t.body, this.request = e;
   }
 }
-class he extends Error {
+class ue extends Error {
   constructor(e) {
     super(e), this.name = "CancelError";
   }
@@ -19,7 +19,7 @@ class he extends Error {
     return !0;
   }
 }
-class pe {
+class he {
   constructor(e) {
     this._isResolved = !1, this._isRejected = !1, this._isCancelled = !1, this.cancelHandlers = [], this.promise = new Promise((t, a) => {
       this._resolve = t, this._reject = a;
@@ -61,42 +61,42 @@ class pe {
           console.warn("Cancellation threw an error", e);
           return;
         }
-      this.cancelHandlers.length = 0, this._reject && this._reject(new he("Request aborted"));
+      this.cancelHandlers.length = 0, this._reject && this._reject(new ue("Request aborted"));
     }
   }
   get isCancelled() {
     return this._isCancelled;
   }
 }
-const R = (r) => typeof r == "string", $ = (r) => R(r) && r !== "", W = (r) => r instanceof Blob, Z = (r) => r instanceof FormData, le = (r) => {
+const R = (r) => typeof r == "string", $ = (r) => R(r) && r !== "", L = (r) => r instanceof Blob, Q = (r) => r instanceof FormData, pe = (r) => {
   try {
     return btoa(r);
   } catch {
     return Buffer.from(r).toString("base64");
   }
-}, me = (r) => {
+}, le = (r) => {
   const e = [], t = (s, i) => {
     e.push(`${encodeURIComponent(s)}=${encodeURIComponent(String(i))}`);
   }, a = (s, i) => {
     i != null && (i instanceof Date ? t(s, i.toISOString()) : Array.isArray(i) ? i.forEach((d) => a(s, d)) : typeof i == "object" ? Object.entries(i).forEach(([d, u]) => a(`${s}[${d}]`, u)) : t(s, i));
   };
   return Object.entries(r).forEach(([s, i]) => a(s, i)), e.length ? `?${e.join("&")}` : "";
-}, ye = (r, e) => {
+}, me = (r, e) => {
   const t = encodeURI, a = e.url.replace("{api-version}", r.VERSION).replace(/{(.*?)}/g, (i, d) => {
     var u;
     return (u = e.path) != null && u.hasOwnProperty(d) ? t(String(e.path[d])) : i;
   }), s = r.BASE + a;
-  return e.query ? s + me(e.query) : s;
-}, Te = (r) => {
+  return e.query ? s + le(e.query) : s;
+}, ye = (r) => {
   if (r.formData) {
     const e = new FormData(), t = (a, s) => {
-      R(s) || W(s) ? e.append(a, s) : e.append(a, JSON.stringify(s));
+      R(s) || L(s) ? e.append(a, s) : e.append(a, JSON.stringify(s));
     };
     return Object.entries(r.formData).filter(([, a]) => a != null).forEach(([a, s]) => {
       Array.isArray(s) ? s.forEach((i) => t(a, i)) : t(a, s);
     }), e;
   }
-}, S = async (r, e) => typeof e == "function" ? e(r) : e, be = async (r, e) => {
+}, S = async (r, e) => typeof e == "function" ? e(r) : e, Te = async (r, e) => {
   const [t, a, s, i] = await Promise.all([
     // @ts-ignore
     S(e, r.TOKEN),
@@ -115,15 +115,15 @@ const R = (r) => typeof r == "string", $ = (r) => R(r) && r !== "", W = (r) => r
     [m]: String(l)
   }), {});
   if ($(t) && (d.Authorization = `Bearer ${t}`), $(a) && $(s)) {
-    const u = le(`${a}:${s}`);
+    const u = pe(`${a}:${s}`);
     d.Authorization = `Basic ${u}`;
   }
-  return e.body !== void 0 && (e.mediaType ? d["Content-Type"] = e.mediaType : W(e.body) ? d["Content-Type"] = e.body.type || "application/octet-stream" : R(e.body) ? d["Content-Type"] = "text/plain" : Z(e.body) || (d["Content-Type"] = "application/json")), new Headers(d);
-}, fe = (r) => {
+  return e.body !== void 0 && (e.mediaType ? d["Content-Type"] = e.mediaType : L(e.body) ? d["Content-Type"] = e.body.type || "application/octet-stream" : R(e.body) ? d["Content-Type"] = "text/plain" : Q(e.body) || (d["Content-Type"] = "application/json")), new Headers(d);
+}, be = (r) => {
   var e, t;
   if (r.body !== void 0)
-    return (e = r.mediaType) != null && e.includes("application/json") || (t = r.mediaType) != null && t.includes("+json") ? JSON.stringify(r.body) : R(r.body) || W(r.body) || Z(r.body) ? r.body : JSON.stringify(r.body);
-}, ve = async (r, e, t, a, s, i, d) => {
+    return (e = r.mediaType) != null && e.includes("application/json") || (t = r.mediaType) != null && t.includes("+json") ? JSON.stringify(r.body) : R(r.body) || L(r.body) || Q(r.body) ? r.body : JSON.stringify(r.body);
+}, fe = async (r, e, t, a, s, i, d) => {
   const u = new AbortController();
   let m = {
     headers: i,
@@ -134,13 +134,13 @@ const R = (r) => typeof r == "string", $ = (r) => R(r) && r !== "", W = (r) => r
   for (const l of r.interceptors.request._fns)
     m = await l(m);
   return d(() => u.abort()), await fetch(t, m);
-}, ge = (r, e) => {
+}, ve = (r, e) => {
   if (e) {
     const t = r.headers.get(e);
     if (R(t))
       return t;
   }
-}, ke = async (r) => {
+}, ge = async (r) => {
   if (r.status !== 204)
     try {
       const e = r.headers.get("Content-Type");
@@ -158,7 +158,7 @@ const R = (r) => typeof r == "string", $ = (r) => R(r) && r !== "", W = (r) => r
     } catch (e) {
       console.error(e);
     }
-}, qe = (r, e) => {
+}, ke = (r, e) => {
   const a = {
     400: "Bad Request",
     401: "Unauthorized",
@@ -203,7 +203,7 @@ const R = (r) => typeof r == "string", $ = (r) => R(r) && r !== "", W = (r) => r
     ...r.errors
   }[e.status];
   if (a)
-    throw new X(r, e, a);
+    throw new V(r, e, a);
   if (!e.ok) {
     const s = e.status ?? "unknown", i = e.statusText ?? "unknown", d = (() => {
       try {
@@ -212,36 +212,36 @@ const R = (r) => typeof r == "string", $ = (r) => R(r) && r !== "", W = (r) => r
         return;
       }
     })();
-    throw new X(
+    throw new V(
       r,
       e,
       `Generic Error: status: ${s}; status text: ${i}; body: ${d}`
     );
   }
-}, n = (r, e) => new pe(async (t, a, s) => {
+}, n = (r, e) => new he(async (t, a, s) => {
   try {
-    const i = ye(r, e), d = Te(e), u = fe(e), m = await be(r, e);
+    const i = me(r, e), d = ye(e), u = be(e), m = await Te(r, e);
     if (!s.isCancelled) {
-      let l = await ve(r, e, i, u, d, m, s);
-      for (const re of r.interceptors.response._fns)
-        l = await re(l);
-      const b = await ke(l), te = ge(l, e.responseHeader);
-      let K = b;
-      e.responseTransformer && l.ok && (K = await e.responseTransformer(b));
-      const J = {
+      let l = await fe(r, e, i, u, d, m, s);
+      for (const te of r.interceptors.response._fns)
+        l = await te(l);
+      const b = await ge(l), ee = ve(l, e.responseHeader);
+      let W = b;
+      e.responseTransformer && l.ok && (W = await e.responseTransformer(b));
+      const K = {
         url: i,
         ok: l.ok,
         status: l.status,
         statusText: l.statusText,
-        body: te ?? K
+        body: ee ?? W
       };
-      qe(e, J), t(J.body);
+      ke(e, K), t(K.body);
     }
   } catch (i) {
     a(i);
   }
 });
-class _e {
+class qe {
   /**
    * @param data The data for the request.
    * @param data.requestBody
@@ -655,7 +655,7 @@ class _e {
     });
   }
 }
-class Be {
+class _e {
   /**
    * @param data The data for the request.
    * @param data.requestBody
@@ -1181,14 +1181,14 @@ class Be {
     });
   }
 }
-function Y(r, e, t, a) {
+function X(r, e, t, a) {
   const s = JSON.parse(JSON.stringify(r));
   return e.forEach((i) => {
     const d = !i.culture || i.culture === t, u = !i.segment || i.segment === a;
     d && u && (s[i.alias] = i.value);
   }), s;
 }
-function Q(r, e) {
+function Y(r, e) {
   var a;
   const t = JSON.parse(JSON.stringify(r));
   for (const s in t) {
@@ -1226,32 +1226,32 @@ function Q(r, e) {
   }
   return t;
 }
-var Ee = Object.defineProperty, we = Object.getOwnPropertyDescriptor, x = (r) => {
+var Be = Object.defineProperty, Ee = Object.getOwnPropertyDescriptor, Z = (r) => {
   throw TypeError(r);
-}, De = (r, e, t, a) => {
-  for (var s = a > 1 ? void 0 : a ? we(e, t) : e, i = r.length - 1, d; i >= 0; i--)
+}, we = (r, e, t, a) => {
+  for (var s = a > 1 ? void 0 : a ? Ee(e, t) : e, i = r.length - 1, d; i >= 0; i--)
     (d = r[i]) && (s = (a ? d(e, t, s) : d(s)) || s);
-  return a && s && Ee(e, t, s), s;
-}, ee = (r, e, t) => e.has(r) || x("Cannot " + t), c = (r, e, t) => (ee(r, e, "read from private field"), t ? t.call(r) : e.get(r)), p = (r, e, t) => e.has(r) ? x("Cannot add the same private member more than once") : e instanceof WeakSet ? e.add(r) : e.set(r, t), h = (r, e, t, a) => (ee(r, e, "write to private field"), e.set(r, t), t), O, g, I, q, _, U, P, A, C, B, F, v, j, M, G, k, f, H, L, E, T, w, D;
-let y = class extends ue {
+  return a && s && Be(e, t, s), s;
+}, x = (r, e, t) => e.has(r) || Z("Cannot " + t), c = (r, e, t) => (x(r, e, "read from private field"), t ? t.call(r) : e.get(r)), p = (r, e, t) => e.has(r) ? Z("Cannot add the same private member more than once") : e instanceof WeakSet ? e.add(r) : e.set(r, t), h = (r, e, t, a) => (x(r, e, "write to private field"), e.set(r, t), t), O, g, I, k, _, U, P, A, C, B, F, v, j, M, G, q, f, H, E, T, w, D;
+let y = class extends de {
   constructor() {
-    super(), p(this, O), p(this, g), p(this, I), p(this, q), p(this, _), p(this, U), p(this, P), p(this, A), p(this, C), p(this, B), p(this, F), p(this, v), p(this, j), p(this, M), p(this, G, "Loading preview..."), p(this, k, !1), p(this, f), p(this, H), p(this, L), p(this, E), p(this, T), p(this, w), p(this, D), h(this, T, /* @__PURE__ */ new Map()), h(this, f, this.blockBeam()), this.init();
+    super(), p(this, O), p(this, g), p(this, I), p(this, k), p(this, _), p(this, U), p(this, P), p(this, A), p(this, C), p(this, B), p(this, F), p(this, v), p(this, j), p(this, M), p(this, G, "Loading preview..."), p(this, q, !1), p(this, f), p(this, H), p(this, E), p(this, T), p(this, w), p(this, D), h(this, T, /* @__PURE__ */ new Map()), h(this, f, this.blockBeam()), this.init();
   }
   async init() {
-    h(this, g, await fetch("/api/blockpreview")), this.consumeContext(oe, (e) => {
+    h(this, g, await fetch("/api/blockpreview")), this.consumeContext(ie, (e) => {
       h(this, P, e == null ? void 0 : e.getUnique()), h(this, A, e == null ? void 0 : e.getContentTypeUnique());
     });
     let r = "";
-    this.consumeContext(ie, (e) => {
+    this.consumeContext(ae, (e) => {
       var t;
       h(this, O, e == null ? void 0 : e.getAlias()), this.observe(e == null ? void 0 : e.value, (a) => {
         h(this, _, a), this.handleBlock();
       }), r = ((t = e == null ? void 0 : e.getEditor()) == null ? void 0 : t.tagName) ?? "";
-    }), this.consumeContext(ce, (e) => {
+    }), this.consumeContext(ne, (e) => {
       this.observe(e == null ? void 0 : e.variantId, (t) => {
         h(this, w, t == null ? void 0 : t.culture), h(this, D, t == null ? void 0 : t.segment);
       });
-    }), this.consumeContext(de, async (e) => {
+    }), this.consumeContext(ce, async (e) => {
       h(this, U, r == "UMB-PROPERTY-EDITOR-UI-BLOCK-LIST" ? "list" : "grid"), h(this, v, e == null ? void 0 : e.getLabel()), h(this, f, this.blockBeam()), this.requestUpdate(), this.observe(e == null ? void 0 : e.contentKey, (t) => {
         h(this, B, t);
       }), this.observe(e == null ? void 0 : e.contentTypeKey, (t) => {
@@ -1272,16 +1272,16 @@ let y = class extends ue {
         });
       }), e == null || e.contentValues().then(async (t) => {
         this.observe(t, async (a) => {
-          h(this, q, a), this.handleBlock();
+          h(this, k, a), this.handleBlock();
         });
       });
     });
   }
   async handleBlock() {
     var m, l;
-    if (h(this, k, !0), c(this, q) == null)
+    if (h(this, q, !0), c(this, k) == null)
       return;
-    const r = c(this, q), e = c(this, I), t = Y(r, ((m = c(this, _).contentData.find((b) => b.key === c(this, B))) == null ? void 0 : m.values) ?? [], c(this, w), c(this, D)), a = e && Y(r, ((l = c(this, _).settingsData.find((b) => b.key === c(this, B))) == null ? void 0 : l.values) ?? [], c(this, w), c(this, D)), s = Q(t, y.typeDefinitions), i = e && Q(a, y.typeDefinitions), d = {
+    const r = c(this, k), e = c(this, I), t = X(r, ((m = c(this, _).contentData.find((b) => b.key === c(this, B))) == null ? void 0 : m.values) ?? [], c(this, w), c(this, D)), a = e && X(r, ((l = c(this, _).settingsData.find((b) => b.key === c(this, B))) == null ? void 0 : l.values) ?? [], c(this, w), c(this, D)), s = Y(t, y.typeDefinitions), i = e && Y(a, y.typeDefinitions), d = {
       content: JSON.stringify(s),
       settings: JSON.stringify(i),
       contentId: c(this, P),
@@ -1309,7 +1309,7 @@ let y = class extends ue {
     return c(this, T).values.length > 10 && c(this, T).delete(c(this, T).keys().next().value), c(this, T).set(e, a), a;
   }
   parseBlockScriptsAndAttachListeners() {
-    ne(() => {
+    oe(() => {
       var a, s;
       this.manageScripts();
       const e = (a = this.shadowRoot) == null ? void 0 : a.querySelector(".kibp_collaps"), t = (s = this.shadowRoot) == null ? void 0 : s.querySelector(".kibp_content");
@@ -1319,7 +1319,7 @@ let y = class extends ue {
     }, 100)();
   }
   buildHtml(r) {
-    if (h(this, k, !1), r.html === "blockbeam")
+    if (h(this, q, !1), r.html === "blockbeam")
       h(this, f, this.blockBeam());
     else {
       const e = r.html.includes("###renderGridAreaSlots"), t = (s) => {
@@ -1335,20 +1335,20 @@ let y = class extends ue {
       if (e) {
         const s = this.areas();
         r.html = r.html.replace("###renderGridAreaSlots", s), h(this, f, N`
-            <div class="kibp_defaultDivStyle" style=${z(a)}>
+            <div class="kibp_defaultDivStyle" style=${J(a)}>
               <div class="kibp_collaps"><span class="inactive">- &nbsp;&nbsp; Click to minimize</span><span class="active">+ &nbsp;&nbsp; ${c(this, v)} &nbsp;&nbsp; (Click to maximize)</span></div>
                 <div class="kibp_content">
-                ${V(r.html)}
+                ${z(r.html)}
                 </div>
               </div>
             </div>`);
       } else
         h(this, f, N`
-            <div class="kibp_defaultDivStyle" style=${z(a)}>
+            <div class="kibp_defaultDivStyle" style=${J(a)}>
               <div id="kibp_collapsible">
                 <div class="kibp_collaps"><span class="inactive">- &nbsp;&nbsp; Click to minimize</span><span class="active">+ &nbsp;&nbsp; ${c(this, v)} &nbsp;&nbsp; (Click to maximize)</span></div>
                   <div class="kibp_content">
-                    ${V(r.html)}
+                    ${z(r.html)}
                   </div>
                 </div>
               </div>
@@ -1356,14 +1356,14 @@ let y = class extends ue {
     }
   }
   async GetDataTypes() {
-    const e = (await Be.getDocumentTypeById({ id: c(this, E) })).properties.map(async (t) => {
+    const e = (await _e.getDocumentTypeById({ id: c(this, E) })).properties.map(async (t) => {
       const a = t.dataType.id;
       let s = y.typeKeys.find((i) => {
         var d;
         return ((d = y.typeDefinitions[i]) == null ? void 0 : d.id) === a;
       });
       if (!s) {
-        const i = await _e.getDataTypeById({ id: a });
+        const i = await qe.getDataTypeById({ id: a });
         s = i.editorAlias, y.typeKeys.push(c(this, E)), y.typeDefinitions[t.alias] = i;
       }
       return s;
@@ -1384,7 +1384,7 @@ let y = class extends ue {
   areas() {
     return `
       <umb-ref-grid-block standalone href="${c(this, M)}">
-        <span style="margin-right: 20px">${c(this, v)}</span> ${c(this, k) ? c(this, G) : ""}
+        <span style="margin-right: 20px">${c(this, v)}</span> ${c(this, q) ? c(this, G) : ""}
         <umb-block-grid-areas-container slot="areas"></umb-block-grid-areas-container>
       </umb-ref-grid-block>
       `;
@@ -1393,8 +1393,8 @@ let y = class extends ue {
     return N`
     <umb-ref-grid-block standalone href="${c(this, j)}">
       <umb-icon slot="icon" .name=${c(this, H)}></umb-icon>
-      <umb-ufm-render inline .markdown=${c(this, v)} .value=${c(this, L)}></umb-ufm-render>
-      ${c(this, k) ? c(this, G) : ""}
+      <umb-ufm-render slot="name" inline .markdown=${c(this, v)} .value=${c(this, k)}></umb-ufm-render>
+      ${c(this, q) ? c(this, G) : ""}
 		</umb-ref-grid-block>`;
   }
   render() {
@@ -1404,7 +1404,7 @@ let y = class extends ue {
 O = /* @__PURE__ */ new WeakMap();
 g = /* @__PURE__ */ new WeakMap();
 I = /* @__PURE__ */ new WeakMap();
-q = /* @__PURE__ */ new WeakMap();
+k = /* @__PURE__ */ new WeakMap();
 _ = /* @__PURE__ */ new WeakMap();
 U = /* @__PURE__ */ new WeakMap();
 P = /* @__PURE__ */ new WeakMap();
@@ -1416,17 +1416,16 @@ v = /* @__PURE__ */ new WeakMap();
 j = /* @__PURE__ */ new WeakMap();
 M = /* @__PURE__ */ new WeakMap();
 G = /* @__PURE__ */ new WeakMap();
-k = /* @__PURE__ */ new WeakMap();
+q = /* @__PURE__ */ new WeakMap();
 f = /* @__PURE__ */ new WeakMap();
 H = /* @__PURE__ */ new WeakMap();
-L = /* @__PURE__ */ new WeakMap();
 E = /* @__PURE__ */ new WeakMap();
 T = /* @__PURE__ */ new WeakMap();
 w = /* @__PURE__ */ new WeakMap();
 D = /* @__PURE__ */ new WeakMap();
 y.typeKeys = [];
 y.typeDefinitions = {};
-y.styles = se`
+y.styles = re`
     .kibp_content.hidden {
       height: 0;
       overflow:hidden;
@@ -1481,12 +1480,12 @@ y.styles = se`
       display: inline;
     }
   `;
-y = De([
-  ae("knowit-instant-block-preview")
+y = we([
+  se("knowit-instant-block-preview")
 ], y);
-const Ce = y;
+const Ae = y;
 export {
   y as InstantBlockPreview,
-  Ce as default
+  Ae as default
 };
-//# sourceMappingURL=knowit-instant-block-preview-BKt-dmMf.js.map
+//# sourceMappingURL=knowit-instant-block-preview-CjilhKa8.js.map
