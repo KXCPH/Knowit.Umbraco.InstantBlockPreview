@@ -36,7 +36,7 @@ const s = {
     name: "Knowit Instant Block Preview",
     type: "blockEditorCustomView",
     elementName: "knowit-instant-block-preview",
-    js: () => import("./knowit-instant-block-preview-CjilhKa8.js")
+    js: () => import("./knowit-instant-block-preview-BgGM94Yo.js")
   };
   e.register(t);
 };
@@ -44,4 +44,4 @@ export {
   s as O,
   E as o
 };
-//# sourceMappingURL=index-CWIcdC11.js.map
+//# sourceMappingURL=index-D7wEvSiH.js.map

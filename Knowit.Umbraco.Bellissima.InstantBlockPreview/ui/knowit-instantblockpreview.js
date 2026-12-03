@@ -1,5 +1,5 @@
 import "@umbraco-cms/backoffice/auth";
-import { o as i } from "./index-CWIcdC11.js";
+import { o as i } from "./index-D7wEvSiH.js";
 export {
   i as onInit
 };
